@@ -41,7 +41,7 @@ with st.container(key="kopf"):
 st.markdown(
     f"""
 Eine **kontrafaktische Erklärung** sagt, welche **kleinste erlaubte Änderung** der Merkmale die Entscheidung eines Modells kippt: hier von „Langsteher“ (Verweilzeit über 4 Tage) zu „kein Langsteher“.
-Der **Weg** ist die billigste solche Änderung auf einem festen Raster; wegen der kleinen Kosten liegt er oft dicht an der Entscheidungsgrenze, aber nicht immer unmittelbar auf ihr (Messung in der README). Die Demo zeigt, **wie viele Wege nach einem Neu-Training des Modells nicht mehr
+Der **Weg** ist die billigste solche Änderung auf einem festen Raster; eine Reserve zur Entscheidungsgrenze plant er ohne Sicherheitsabstand nicht ein (wie weit er hinter der Grenze landet, steht gemessen in der README). Die Demo zeigt, **wie viele Wege nach einem Neu-Training des Modells nicht mehr
 gelten**, wie viele in der Wahrheit des Generators nicht gelten, wie viele Wege es gibt und wann es gar keinen gibt, jeweils für **fünf Modellklassen**. {DATA_NOTE}
 
 Wer zuerst ohne Fachbegriffe verstehen will, worum es geht, öffnet „💬 In einfachen Worten“. Weiter unten: die **Experimente 1 bis 3**, der Abschnitt **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**. Gezählt werden **Instanzen** (bis zu 25 je Zufalls-Seed),
@@ -53,7 +53,7 @@ Wer zuerst ohne Fachbegriffe verstehen will, worum es geht, öffnet „💬 In e
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Ein Modell sagt zu einem Container „Langsteher“. Die Demo fragt: Was müsste anders sein, damit es „kein Langsteher“ sagt? Die Antwort ist ein **Weg**, die billigste erlaubte Änderung der Merkmale nach einer festgelegten Kostenrechnung. Weil der Weg oft dicht an der Entscheidungsgrenze liegt, kann er ungültig werden, wenn das Modell mit frischen Daten neu gelernt wird. Die Demo zählt, bei wie vielen Wegen das nach einem Neu-Training oder in der Wahrheit des ausgedachten Generators passiert, wie viele Wege es gibt und wann es keinen gibt, jeweils für fünf Modellklassen.
+Ein Modell sagt zu einem Container „Langsteher“. Die Demo fragt: Was müsste anders sein, damit es „kein Langsteher“ sagt? Die Antwort ist ein **Weg**, die billigste erlaubte Änderung der Merkmale nach einer festgelegten Kostenrechnung. Weil der billigste Weg keine Reserve zur Entscheidungsgrenze einplant, kann er ungültig werden, wenn das Modell mit frischen Daten neu gelernt wird. Die Demo zählt, bei wie vielen Wegen das nach einem Neu-Training oder in der Wahrheit des ausgedachten Generators passiert, wie viele Wege es gibt und wann es keinen gibt, jeweils für fünf Modellklassen.
 
 Ein Sicherheitsabstand macht den Weg teurer. Er schützt bei der Regression fast ganz, bei drei Modellklassen teilweise und beim exakt optimalen Baum kaum. Die Aussagen gelten für ausgedachte Container, nicht für einen echten Betrieb.
 
@@ -292,9 +292,9 @@ $$P(\text{ungültig}) = \frac{s}{a}\left(t\,\Phi(-t) + \varphi(0) - \varphi(t)\r
 
 Für $a = 0{,}3$, $s = 0{,}2$ ist das $0{,}2464$; für $a \to 0$ geht es gegen $1/2$. Die Formel gilt nur für eine Verschiebung der Grenze bei gleichverteiltem Spielraum. Der gemessene Anteil in Experiment 3 (nach R1) liegt bei Politik A in jeder Gruppe und bei allen drei Abständen zwischen 0 und 44 %, also zwischen 0 und $1/2$; bei den engeren Politiken B und C kann er beim exakt optimalen Baum $1/2$ überschreiten (je Gruppe bis 65 %).
 
-**Literatur** (Stufe der Lektüre: A = Zusammenfassung gelesen, sonst nicht gelesen). Wachter, Mittelstadt, Russell 2018 (kleinste Änderung der Eingabe, die das Ergebnis ändert; A); Ustun, Spangher, Liu 2019 (veränderbare Merkmale, ganzzahlige Programme; A);
-Rawal, Kamar, Lakkaraju (Modellupdates machen Wege ungültig; A); Upadhyay u. a. 2021 (robuste Wege; A); Pawelczyk u. a. 2020 (Modell-Vielfachheit; A); Mothilal u. a. (DiCE, Vielfalt; A); Karimi u. a. (Survey; A, kausale Fassung nicht gelesen).
-Dies ist keine neue Methode: alles ist Lehrbuch oder Forschung; neu ist die nachrechenbare Vorführung mit Zähleinheit, fünf Modellklassen und einer Wahrheit (Vorbilder: XAI-Bench, OpenXAI, Hooker).
+**Literatur.** Wachter, Mittelstadt und Russell (kontrafaktische Erklärung als kleinste Änderung, die zu einem gewünschten Ergebnis führt); Ustun, Spangher und Liu (veränderbare Merkmale, ganzzahlige Programme für lineare Klassifikation);
+Rawal, Kamar und Lakkaraju (Modellupdates können Wege ungültig machen); Upadhyay, Joshi und Lakkaraju (robuste Wege, „ROAR“); Pawelczyk, Broelemann und Kasneci (mehrere fast gleich gute Modelle); Mothilal, Sharma und Tan (vielfältige Wege, „DiCE“); Karimi u. a. (Übersicht; Eingriffe im Strukturmodell). Volle Angaben im README.
+Die Methode ist nicht neu; die Demo führt sie mit Zähleinheit, fünf Modellklassen und einer bekannten Wahrheit nachrechenbar vor.
         """
     )
 

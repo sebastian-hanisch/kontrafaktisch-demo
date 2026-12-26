@@ -233,7 +233,7 @@ def level_text(lev):
             "Vorlauf": f"{fmt(v * 0.5, 1)} Tage", "Gewicht": fmt((g - 6) * 0.5, 1)}
 
 
-# ---------------------------------------------------------------- geschlossene Form (Handbeispiel Teil 5): warum der billigste Weg auf der Grenze liegt
+# ---------------------------------------------------------------- geschlossene Form (Handbeispiel Teil 5): warum ein grenznaher Weg leicht ungültig wird
 def p_invalid_model(a, s):
     """P(Verschiebung > Spielraum): Spielraum U(0, a) über der Grenze, die Grenze verschiebt sich um N(0, s^2); P = (s/a) (t Phi(-t) + phi(0) - phi(t)), t = a/s."""
     t = a / s
